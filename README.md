@@ -1,5 +1,7 @@
 # ShoalTrace
 
+[Open the survey · 在线体验](https://loaff123.github.io/shoaltrace/)
+
 A lake survey recorded 162 captures over 14 days. Only 24 were recaptures. How many fish were there at the start, and did the marked fish return unusually late?
 
 ShoalTrace uses the catch sizes, recaptures and known removals from each visit. It computes an exact 95% confidence interval for initial abundance under a fixed sampling design. A second calculation holds the final number seen fixed and tests the timing of recaptures across the whole survey. Both run locally. No individual IDs or coordinates are needed.
