@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShoalTrace · Mark–recapture</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 10Q18 -2 31 11Q15 24 3 10ZM3 24Q18 12 31 24Q15 36 3 24Z"/><circle cx="23" cy="10" r="1"/><circle cx="11" cy="24" r="1"/></svg>ShoalTrace</div>
+<button id="lang" lang="zh-Hans">简体中文</button>
+</div>
+</header>
+<main class="wrap">
+<div class="intro">
+<div><p class="tag" data-i="topic"></p><h1 id="title"></h1><p id="story"></p></div>
+<div class="actions"><label for="demo" data-i="choose"></label><select id="demo"><option value="sunfish" data-i="sunfish"></option><option value="early" data-i="early"></option><option value="late" data-i="late"></option><option value="empty" data-i="empty"></option></select></div>
+</div>
+<div id="results">
+<div class="grid">
+<section class="summary">
+<svg viewBox="0 0 380 150" aria-hidden="true" class="lake">
+<defs>
+<pattern id="scales" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 0q8 6 0 12M7 -6q8 6 0 12t0 12" stroke="#164756" fill="none" stroke-width="1.6"/></pattern>
+<linearGradient id="fish" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6bc3b3"/><stop offset=".62" stop-color="#b3d2a3"/><stop offset="1" stop-color="#f7ad64"/></linearGradient>
+</defs>
+<g fill="none" stroke="#6bc3b3" opacity=".35">
+<path d="M-30 60Q12 42 65 57T168 60T311 55T410 49M-40 107Q43 77 127 100T280 97T410 96M-40 117Q43 87 127 110T280 107T410 106M-40 127Q43 97 127 120T280 117T410 116"/>
+</g>
+<g transform="translate(24 -5)">
+<path d="M108 67L52 42Q64 77 50 109L108 88M131 55L109 24L121 28L121 21L139 26L142 17L155 23L163 15L180 25L188 17L224 56M117 88L101 123L132 123L180 110M203 109L178 141L161 136L168 111" fill="#7fb89a" stroke="#103944" stroke-width="2"/>
+<path id="body" d="M80 72Q106 65 130 45C182 6 271 42 299 81L286 84L293 90Q196 155 129 109Q106 89 80 85Z" fill="url(#fish)" stroke="#103944" stroke-width="2"/>
+<path d="M85 72Q106 65 130 45C160 23 214 27 238 46Q212 84 230 116Q182 136 129 109Q106 89 85 85Z" fill="url(#scales)"/>
+<g stroke="#103944" stroke-width="2.5" fill="none"><path d="M236 53Q202 97 240 111M232 81Q185 65 145 94Q178 109 223 91M141 42l-11 -12M154 37l-8 -11M166 34l-3 -10M84 77L63 62M84 80L62 91M59 76L83 79"/></g>
+<circle cx="264" cy="68" r="10" fill="#efb364"/><circle cx="264" cy="68" r="7" fill="#103944"/><circle cx="267" cy="65" r="2" fill="white"/>
+<path d="M228 73q18 5 9 15t-23 0Z" fill="#103944"/>
+</g>
+</svg>
+<h2 data-i="interval"></h2>
+<div class="size"><span id="lower"></span><span class="dash">–</span><span id="upper"></span></div>
+<p data-i="sizeHelp"></p>
+<dl><div><dt data-i="seen"></dt><dd id="seen"></dd></div><div><dt data-i="pooled"></dt><dd id="pooled"></dd></div></dl>
+<p id="summaryNote"></p>
+</section>
+<section class="card graph">
+<div class="chartHeading"><h2 data-i="heading"></h2><b id="days"></b></div>
+<div class="legend"><span data-i="observed"></span><span data-i="expected"></span></div>
+<svg id="chart" role="img" aria-labelledby="chartText"></svg>
+<label for="visit" id="chartText"></label>
+<input type="range" id="visit" min="1" step="1">
+<div class="diagnosis"><div><span data-i="timing"></span><strong id="p"></strong></div><p id="reading"></p></div>
+</section>
+</div>
+<details id="details" class="card"><summary data-i="table"></summary><div class="scroll" tabindex="0" role="region" aria-labelledby="caption">
+<table><caption id="caption" data-i="caption"></caption><thead><tr><th data-i="occasion"></th><th data-i="caught"></th><th data-i="repeats"></th><th data-i="loss"></th><th data-i="marked"></th><th data-i="observed"></th><th data-i="expected"></th></tr></thead><tbody id="records"></tbody></table>
+</div></details>
+</div>
+<div class="foot">
+<form class="card" id="editor">
+<h2><label for="data" data-i="edit"></label></h2><p id="format" data-i="format"></p>
+<textarea id="data" rows="7" spellcheck="false" aria-describedby="format error"></textarea>
+<p id="error" role="alert" hidden></p>
+<div class="buttons"><button id="run" data-i="run"></button><button type="button" id="reset" data-i="reset"></button><button type="button" id="download" data-i="save"></button></div>
+<p role="status" id="status"></p>
+</form>
+<section class="guide"><h2 data-i="guide"></h2><p data-i="interpret"></p><p data-i="model"></p><p data-i="compare"></p><p data-i="warning" class="warning"></p></section>
+</div>
+</main>
+<footer class="wrap"><span data-i="credit"></span> <a href="https://www.zoology.ubc.ca/~krebs/downloads/krebs_chapter_02_2021.pdf" data-i="source"></a> · <a href="./LICENSE" data-i="licence" download></a></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+Report matches recomputation.
+Indiana, paired contrast, tie, no returns and zero effort checked. 26 bad inputs and 13 corruptions rejected.
+N=100, accessible 100 coverage 0.974751930943147
+N=100, accessible 50 coverage 0.01402981556836846
+Positive extreme tail retained 2.259198895359963e-381
+164 designs, N=4, 41254 labelled histories, 1524 tracks
+Coverage over 3566 grid points, minimum 142/147 = 0.96598639
+Indiana (319, 670) peak day 8 p 0.23096625004401677
+All exact endpoints, moments, ordered path counts and inclusive tails matched.
+v24.22.3 linux x64 AMD EPYC 9V74 80-Core Processor
+plain { lower: 319, upper: 670, operations: 226665 }
+fast { lower: 319, upper: 670 }
+600 captures 701 883 2.642850844168622e-13
+plain ms 104.2995 64.4578 55.7267 60.9339 54.0583 median 60.93388299999992
+fast ms 3.2093 1.7899 2.5747 1.9184 1.8243 median 1.9184119999999893
+pooled ms 0.0160 0.0065 0.0069 0.0051 0.0064 median 0.006470000000035725
+stress ms 129.0914 180.5422 145.2015 96.6936 95.9975 median 129.091407
+peak RSS KiB 125168
+Chromium 156.0.8078.79 local /shoaltrace/
+1280 reload, both languages, 2 axe scans, keyboard, presets, recovery, long interval, licence, 3 exports, matching resources, clean console
+390 reload, both languages, 2 axe scans, keyboard, presets, recovery, long interval, licence, 3 exports, matching resources, clean console
+320 reload, both languages, 2 axe scans, keyboard, presets, recovery, long interval, licence, 3 exports, matching resources, clean console
